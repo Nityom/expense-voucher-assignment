@@ -95,13 +95,17 @@ export default function DirectorVoucherDetail() {
   const fmt = (n) => `₹${parseFloat(n).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`
 
   return (
-    <div>
-      <div className="flex items-start justify-between mb-6">
-        <div>
-          <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-700 mb-2 block">← Back</button>
-          <h1 className="text-2xl font-bold text-gray-900">{voucher.voucherNumber}</h1>
+    <div className="space-y-5">
+      <div>
+        <button onClick={() => navigate(-1)} className="btn-back mb-3">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          Back
+        </button>
+        <div className="flex items-center gap-3">
+          <h1 className="page-title">{voucher.voucherNumber}</h1>
+          <StatusBadge status={voucher.status} />
         </div>
-        <StatusBadge status={voucher.status} />
+        <p className="text-sm text-gray-500 mt-1">{voucher.expenseTitle} · <span className="font-medium text-gray-700">{voucher.employeeName}</span></p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -140,9 +144,14 @@ export default function DirectorVoucherDetail() {
           </div>
 
           {voucher.status === 'rejected' && voucher.rejectionReason && (
-            <div className="card border-red-200 bg-red-50">
-              <h2 className="text-base font-semibold text-red-700 mb-2">Rejection Reason</h2>
-              <p className="text-red-600">{voucher.rejectionReason}</p>
+            <div className="flex gap-3 p-4 bg-red-50 border border-red-200 rounded-xl">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                <svg className="h-4 w-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-red-700">Rejection Reason</p>
+                <p className="text-sm text-red-600 mt-1">{voucher.rejectionReason}</p>
+              </div>
             </div>
           )}
         </div>
@@ -174,18 +183,22 @@ export default function DirectorVoucherDetail() {
           </div>
 
           {canAct && (
-            <div className="card">
-              <h2 className="text-base font-semibold mb-4">Decision</h2>
+            <div className="card border-2 border-blue-100">
+              <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Decision</h2>
               <div className="space-y-3">
                 <button
                   onClick={handleApprove}
                   disabled={actionLoading || !directorSigUrl}
-                  className="btn-success w-full disabled:opacity-50"
+                  className="btn-success w-full"
                 >
-                  {actionLoading ? 'Processing…' : '✓ Approve Voucher'}
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  {actionLoading ? 'Processing…' : 'Approve Voucher'}
                 </button>
                 {!directorSigUrl && (
-                  <p className="text-xs text-amber-600 text-center">Upload your signature to approve.</p>
+                  <div className="flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    <svg className="h-3.5 w-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    Upload your signature first.
+                  </div>
                 )}
 
                 <button
@@ -193,7 +206,8 @@ export default function DirectorVoucherDetail() {
                   disabled={actionLoading}
                   className="btn-danger w-full"
                 >
-                  ✕ Reject Voucher
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                  Reject Voucher
                 </button>
 
                 {showRejectForm && (
@@ -204,7 +218,7 @@ export default function DirectorVoucherDetail() {
                       onChange={(e) => setRejectionReason(e.target.value)}
                       rows={3}
                       placeholder="Explain why this voucher is being rejected…"
-                      className="form-input border-red-300"
+                      className="form-input border-red-300 focus:ring-red-400 focus:border-red-400"
                     />
                     <div className="flex gap-2">
                       <button onClick={handleReject} disabled={actionLoading} className="btn-danger flex-1 text-sm">

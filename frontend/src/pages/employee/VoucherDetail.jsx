@@ -67,30 +67,59 @@ export default function EmployeeVoucherDetail() {
   const fmt = (n) => `₹${parseFloat(n).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`
 
   return (
-    <div>
-      <div className="flex items-start justify-between mb-6">
-        <div>
-          <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-700 mb-2 block">← Back</button>
-          <h1 className="text-2xl font-bold text-gray-900">{voucher.voucherNumber}</h1>
+    <div className="space-y-5">
+      {/* Page header */}
+      <div>
+        <button onClick={() => navigate(-1)} className="btn-back mb-3">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          Back to My Vouchers
+        </button>
+        <div className="flex items-center gap-3">
+          <h1 className="page-title">{voucher.voucherNumber}</h1>
+          <StatusBadge status={voucher.status} />
         </div>
-        <StatusBadge status={voucher.status} />
+        <p className="text-sm text-gray-500 mt-1">{voucher.expenseTitle}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left – Details */}
         <div className="lg:col-span-2 space-y-6">
           <div className="card">
-            <h2 className="text-base font-semibold mb-4">Expense Details</h2>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><dt className="text-xs text-gray-500 uppercase">Voucher Number</dt><dd className="font-medium mt-0.5">{voucher.voucherNumber}</dd></div>
-              <div><dt className="text-xs text-gray-500 uppercase">Voucher Date</dt><dd className="font-medium mt-0.5">{new Date(voucher.voucherDate).toLocaleDateString()}</dd></div>
-              <div><dt className="text-xs text-gray-500 uppercase">Expense Date</dt><dd className="font-medium mt-0.5">{new Date(voucher.expenseDate).toLocaleDateString()}</dd></div>
-              <div><dt className="text-xs text-gray-500 uppercase">Department</dt><dd className="font-medium mt-0.5">{voucher.department}</dd></div>
-              <div><dt className="text-xs text-gray-500 uppercase">Category</dt><dd className="font-medium mt-0.5">{voucher.expenseCategory}</dd></div>
-              <div><dt className="text-xs text-gray-500 uppercase">Amount</dt><dd className="font-bold text-xl text-blue-600 mt-0.5">{fmt(voucher.amount)}</dd></div>
-              <div className="sm:col-span-2"><dt className="text-xs text-gray-500 uppercase">Expense Title</dt><dd className="font-medium mt-0.5">{voucher.expenseTitle}</dd></div>
+            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Expense Details</h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              <div className="bg-gray-50 rounded-lg px-3 py-2.5">
+                <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Voucher Number</dt>
+                <dd className="font-semibold text-gray-800 mt-0.5 text-sm">{voucher.voucherNumber}</dd>
+              </div>
+              <div className="bg-gray-50 rounded-lg px-3 py-2.5">
+                <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Voucher Date</dt>
+                <dd className="font-semibold text-gray-800 mt-0.5 text-sm">{new Date(voucher.voucherDate).toLocaleDateString()}</dd>
+              </div>
+              <div className="bg-gray-50 rounded-lg px-3 py-2.5">
+                <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Expense Date</dt>
+                <dd className="font-semibold text-gray-800 mt-0.5 text-sm">{new Date(voucher.expenseDate).toLocaleDateString()}</dd>
+              </div>
+              <div className="bg-gray-50 rounded-lg px-3 py-2.5">
+                <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Department</dt>
+                <dd className="font-semibold text-gray-800 mt-0.5 text-sm">{voucher.department}</dd>
+              </div>
+              <div className="bg-gray-50 rounded-lg px-3 py-2.5">
+                <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Category</dt>
+                <dd className="font-semibold text-gray-800 mt-0.5 text-sm">{voucher.expenseCategory}</dd>
+              </div>
+              <div className="bg-blue-50 rounded-lg px-3 py-2.5">
+                <dt className="text-[10px] font-semibold text-blue-400 uppercase tracking-widest">Amount</dt>
+                <dd className="font-bold text-2xl text-blue-600 mt-0.5">{fmt(voucher.amount)}</dd>
+              </div>
+              <div className="bg-gray-50 rounded-lg px-3 py-2.5 sm:col-span-2">
+                <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Expense Title</dt>
+                <dd className="font-semibold text-gray-800 mt-0.5 text-sm">{voucher.expenseTitle}</dd>
+              </div>
               {voucher.expenseDescription && (
-                <div className="sm:col-span-2"><dt className="text-xs text-gray-500 uppercase">Description</dt><dd className="text-gray-700 mt-0.5">{voucher.expenseDescription}</dd></div>
+                <div className="bg-gray-50 rounded-lg px-3 py-2.5 sm:col-span-2">
+                  <dt className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Description</dt>
+                  <dd className="text-gray-700 mt-1 text-sm leading-relaxed">{voucher.expenseDescription}</dd>
+                </div>
               )}
             </dl>
           </div>
@@ -104,17 +133,26 @@ export default function EmployeeVoucherDetail() {
           </div>
 
           {voucher.status === 'rejected' && voucher.rejectionReason && (
-            <div className="card border-red-200 bg-red-50">
-              <h2 className="text-base font-semibold text-red-700 mb-2">Rejection Reason</h2>
-              <p className="text-red-600">{voucher.rejectionReason}</p>
+            <div className="flex gap-3 p-4 bg-red-50 border border-red-200 rounded-xl">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                <svg className="h-4 w-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-red-700">Voucher Rejected</p>
+                <p className="text-sm text-red-600 mt-1">{voucher.rejectionReason}</p>
+              </div>
             </div>
           )}
 
           {voucher.status === 'approved' && (
-            <div className="card border-green-200 bg-green-50">
-              <h2 className="text-base font-semibold text-green-700 mb-2">Approved</h2>
-              {voucher.approvalDate && <p className="text-sm text-green-600">Approved on {new Date(voucher.approvalDate).toLocaleDateString()}</p>}
-              {voucher.director && <p className="text-sm text-green-600">By: {voucher.director.name}</p>}
+            <div className="flex gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-emerald-700">Voucher Approved</p>
+                {voucher.approvalDate && <p className="text-sm text-emerald-600 mt-0.5">On {new Date(voucher.approvalDate).toLocaleDateString()}{voucher.director ? ` by ${voucher.director.name}` : ''}</p>}
+              </div>
             </div>
           )}
         </div>
@@ -153,26 +191,32 @@ export default function EmployeeVoucherDetail() {
           )}
 
           <div className="card">
-            <h2 className="text-base font-semibold mb-3">Actions</h2>
-            {voucher.status === 'draft' && (
+            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Actions</h2>
+            {voucher.status === 'draft' ? (
               <div className="space-y-2">
                 <button
                   onClick={handleSubmit}
                   disabled={submitting || !voucher.employeeSignatureUrl}
-                  className="btn-primary w-full disabled:opacity-50"
+                  className="btn-primary w-full"
                   title={!voucher.employeeSignatureUrl ? 'Upload signature first' : ''}
                 >
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                   {submitting ? 'Submitting…' : 'Submit for Approval'}
                 </button>
                 {!voucher.employeeSignatureUrl && (
-                  <p className="text-xs text-amber-600 text-center">Upload your signature before submitting.</p>
+                  <div className="flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    <svg className="h-3.5 w-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    Upload your signature before submitting.
+                  </div>
                 )}
-                <Link to={`/employee/vouchers/${voucher.id}/edit`} className="btn-secondary w-full text-center block">
+                <Link to={`/employee/vouchers/${voucher.id}/edit`} className="btn-secondary w-full text-center">
                   Edit Voucher
                 </Link>
               </div>
+            ) : (
+              <p className="text-sm text-gray-400">No actions available for this voucher.</p>
             )}
-            <div className="mt-3 text-xs text-gray-400 space-y-0.5">
+            <div className="mt-4 pt-4 border-t border-gray-100 text-[11px] text-gray-400 space-y-1">
               <p>Created: {new Date(voucher.createdAt).toLocaleString()}</p>
               <p>Updated: {new Date(voucher.updatedAt).toLocaleString()}</p>
             </div>

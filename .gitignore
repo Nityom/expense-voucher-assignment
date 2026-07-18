@@ -1,3 +1,19 @@
 node_modules/
 *.log
 .DS_Store
+
+# Environment variables — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite database file — runtime artifact
+*.sqlite
+*.sqlite3
+
+# Uploaded files — user-generated content
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Build output
+frontend/dist/

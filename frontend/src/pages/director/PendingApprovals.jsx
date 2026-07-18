@@ -26,59 +26,74 @@ export default function PendingApprovals() {
   useEffect(() => { fetchVouchers() }, [fetchVouchers])
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Pending Approvals</h1>
-        <span className="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">
-          {vouchers.length} pending
-        </span>
+    <div className="space-y-5">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="page-title">Pending Approvals</h1>
+          <p className="text-sm text-gray-500 mt-0.5">Vouchers awaiting your review and decision.</p>
+        </div>
+        {vouchers.length > 0 && (
+          <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 text-sm font-semibold px-3 py-1.5 rounded-full ring-1 ring-amber-200">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            {vouchers.length} pending
+          </span>
+        )}
       </div>
 
-      <div className="card mb-4">
-        <input
-          type="text"
-          placeholder="Search by voucher #, employee name, title..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="form-input max-w-md"
-        />
+      {/* Search */}
+      <div className="card py-3">
+        <div className="relative">
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Search by voucher #, employee name, title…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="form-input pl-9 max-w-md"
+          />
+        </div>
       </div>
 
       {loading ? (
         <LoadingSpinner />
       ) : vouchers.length === 0 ? (
-        <div className="card text-center py-16">
-          <p className="text-green-600 font-semibold text-lg">All caught up!</p>
-          <p className="text-gray-500 text-sm mt-1">No pending approvals.</p>
+        <div className="card text-center py-20">
+          <div className="mx-auto w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mb-4">
+            <svg className="h-7 w-7 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p className="text-lg font-semibold text-gray-800">All caught up!</p>
+          <p className="text-gray-400 text-sm mt-1">No pending approvals right now.</p>
         </div>
       ) : (
         <div className="card p-0 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-100">
+              <thead>
                 <tr>
                   {['Voucher #', 'Employee', 'Department', 'Title', 'Amount', 'Submitted', 'Action'].map((h) => (
-                    <th key={h} className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">{h}</th>
+                    <th key={h} className="table-th">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-100">
                 {vouchers.map((v) => (
-                  <tr key={v.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 text-sm font-medium text-blue-600">
-                      <Link to={`/director/vouchers/${v.id}`}>{v.voucherNumber}</Link>
+                  <tr key={v.id} className="hover:bg-blue-50/40 transition-colors">
+                    <td className="table-td font-semibold text-blue-600">
+                      <Link to={`/director/vouchers/${v.id}`} className="hover:underline">{v.voucherNumber}</Link>
                     </td>
-                    <td className="px-4 py-3 text-sm">{v.employeeName}</td>
-                    <td className="px-4 py-3 text-sm text-gray-500">{v.department}</td>
-                    <td className="px-4 py-3 text-sm text-gray-700 max-w-[160px] truncate">{v.expenseTitle}</td>
-                    <td className="px-4 py-3 text-sm font-medium">₹{parseFloat(v.amount).toLocaleString('en-IN')}</td>
-                    <td className="px-4 py-3 text-sm text-gray-500">{new Date(v.updatedAt).toLocaleDateString()}</td>
-                    <td className="px-4 py-3">
-                      <Link
-                        to={`/director/vouchers/${v.id}`}
-                        className="bg-blue-600 text-white text-xs px-3 py-1.5 rounded hover:bg-blue-700 transition-colors"
-                      >
-                        Review
+                    <td className="table-td font-medium text-gray-900">{v.employeeName}</td>
+                    <td className="table-td text-gray-500">{v.department}</td>
+                    <td className="table-td max-w-[160px] truncate">{v.expenseTitle}</td>
+                    <td className="table-td font-semibold text-gray-900">₹{parseFloat(v.amount).toLocaleString('en-IN')}</td>
+                    <td className="table-td text-gray-500">{new Date(v.updatedAt).toLocaleDateString()}</td>
+                    <td className="table-td">
+                      <Link to={`/director/vouchers/${v.id}`} className="btn-primary py-1.5 px-3 text-xs">
+                        Review →
                       </Link>
                     </td>
                   </tr>

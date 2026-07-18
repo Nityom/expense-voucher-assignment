@@ -32,16 +32,17 @@ export default function CreateVoucher() {
   }
 
   return (
-    <div>
-      <div className="mb-6">
-        <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1 mb-2">
-          ← Back
+    <div className="space-y-5 max-w-2xl">
+      <div>
+        <button onClick={() => navigate(-1)} className="btn-back mb-3">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          Back
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">Create New Voucher</h1>
-        <p className="text-gray-500 text-sm mt-1">Voucher will be saved as Draft until you submit it.</p>
+        <h1 className="page-title">Create New Voucher</h1>
+        <p className="text-sm text-gray-500 mt-1">Fill in the details below. The voucher will be saved as a draft.</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="card max-w-2xl">
+      <form onSubmit={handleSubmit(onSubmit)} className="card space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
             <label className="form-label">Voucher Date</label>
@@ -49,7 +50,7 @@ export default function CreateVoucher() {
           </div>
 
           <div>
-            <label className="form-label">Expense Date *</label>
+            <label className="form-label">Expense Date <span className="text-red-500">*</span></label>
             <input
               type="date"
               {...register('expenseDate', { required: 'Expense date is required' })}
@@ -59,7 +60,7 @@ export default function CreateVoucher() {
           </div>
 
           <div>
-            <label className="form-label">Department *</label>
+            <label className="form-label">Department <span className="text-red-500">*</span></label>
             <input
               type="text"
               {...register('department', { required: 'Department is required' })}
@@ -70,7 +71,7 @@ export default function CreateVoucher() {
           </div>
 
           <div>
-            <label className="form-label">Expense Category *</label>
+            <label className="form-label">Expense Category <span className="text-red-500">*</span></label>
             <select
               {...register('expenseCategory', { required: 'Category is required' })}
               className="form-input"
@@ -84,7 +85,7 @@ export default function CreateVoucher() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="form-label">Expense Title *</label>
+            <label className="form-label">Expense Title <span className="text-red-500">*</span></label>
             <input
               type="text"
               {...register('expenseTitle', { required: 'Expense title is required' })}
@@ -105,7 +106,7 @@ export default function CreateVoucher() {
           </div>
 
           <div>
-            <label className="form-label">Amount (₹) *</label>
+            <label className="form-label">Amount (₹) <span className="text-red-500">*</span></label>
             <input
               type="number"
               step="0.01"
@@ -121,8 +122,9 @@ export default function CreateVoucher() {
           </div>
         </div>
 
-        <div className="mt-6 flex gap-3">
+        <div className="flex gap-3 pt-2 border-t border-gray-100">
           <button type="submit" disabled={loading} className="btn-primary">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
             {loading ? 'Saving…' : 'Save as Draft'}
           </button>
           <button type="button" onClick={() => navigate(-1)} className="btn-secondary">

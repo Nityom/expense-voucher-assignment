@@ -28,20 +28,25 @@ export default function AccountsVoucherDetail() {
   const fmt = (n) => `₹${parseFloat(n).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`
 
   return (
-    <div>
-      <div className="flex items-start justify-between mb-6">
-        <div>
-          <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-700 mb-2 block">← Back</button>
-          <h1 className="text-2xl font-bold text-gray-900">{voucher.voucherNumber}</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <StatusBadge status={voucher.status} />
-          <button
-            onClick={() => window.print()}
-            className="btn-secondary"
-          >
-            Print / Download
-          </button>
+    <div className="space-y-5">
+      <div>
+        <button onClick={() => navigate(-1)} className="btn-back mb-3">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          Back
+        </button>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="page-title">{voucher.voucherNumber}</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <StatusBadge status={voucher.status} />
+            <button
+              onClick={() => window.print()}
+              className="btn-secondary"
+            >
+              Print / Download
+            </button>
+          </div>
         </div>
       </div>
 
