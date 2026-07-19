@@ -36,7 +36,7 @@ const startServer = async () => {
   try {
     await sequelize.authenticate();
     console.log('Database connected successfully');
-    await sequelize.sync({ alter: true });
+    await sequelize.sync();
     console.log('Database synchronized');
     app.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);

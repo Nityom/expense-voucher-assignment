@@ -17,7 +17,7 @@ const getDashboard = async (req, res, next) => {
         Voucher.count({ where: { ...where, status: 'submitted' } }),
         Voucher.count({ where: { ...where, status: 'approved' } }),
         Voucher.count({ where: { ...where, status: 'rejected' } }),
-        Voucher.sum('amount', { where }),
+        Voucher.sum('amount', { where: { ...where, status: 'approved' } }),
       ]);
       return res.json({
         totalVouchers: total,
