@@ -28,7 +28,7 @@ export default function PendingApprovals() {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="page-title">Pending Approvals</h1>
           <p className="text-sm text-gray-500 mt-0.5">Vouchers awaiting your review and decision.</p>
@@ -71,7 +71,25 @@ export default function PendingApprovals() {
         </div>
       ) : (
         <div className="card p-0 overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile card list */}
+          <div className="sm:hidden divide-y divide-gray-100">
+            {vouchers.map((v) => (
+              <div key={v.id} className="p-4 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <Link to={`/director/vouchers/${v.id}`} className="text-sm font-semibold text-blue-600 truncate">{v.voucherNumber}</Link>
+                  <Link to={`/director/vouchers/${v.id}`} className="btn-primary py-1 px-3 text-xs shrink-0">Review →</Link>
+                </div>
+                <p className="text-sm font-medium text-gray-900 truncate">{v.expenseTitle}</p>
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>{v.employeeName} · {v.department}</span>
+                  <span className="font-semibold text-gray-700">₹{parseFloat(v.amount).toLocaleString('en-IN')}</span>
+                </div>
+                <p className="text-xs text-gray-400">{new Date(v.updatedAt).toLocaleDateString()}</p>
+              </div>
+            ))}
+          </div>
+          {/* Desktop table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-100">
               <thead>
                 <tr>

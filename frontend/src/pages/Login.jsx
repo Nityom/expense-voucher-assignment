@@ -55,7 +55,7 @@ export default function Login() {
           {/* Top accent bar */}
           <div className="h-1.5 bg-gradient-to-r from-blue-500 via-blue-600 to-violet-600" />
 
-          <div className="p-8">
+          <div className="p-6 sm:p-8">
             {/* Logo & title */}
             <div className="text-center mb-8">
               <div className="mx-auto w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-blue-600/30">
@@ -108,7 +108,7 @@ export default function Login() {
           </div>
 
           {/* Demo credentials */}
-          <div className="px-8 pb-8">
+          <div className="px-6 sm:px-8 pb-6 sm:pb-8">
             <div className="border-t border-gray-100 pt-5">
               <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-widest mb-3 text-center">Demo Credentials</p>
               <div className="space-y-2">
@@ -117,10 +117,10 @@ export default function Login() {
                     key={u.role}
                     type="button"
                     onClick={() => { setEmail(u.email); setPassword('password123') }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border text-xs font-medium transition-all hover:shadow-sm ${u.color}`}
+                    className={`w-full flex flex-wrap items-center justify-between gap-1 px-3 py-2 rounded-lg border text-xs font-medium transition-all hover:shadow-sm ${u.color}`}
                   >
                     <span>{u.role}</span>
-                    <span className="font-mono opacity-70">{u.email}</span>
+                    <span className="font-mono opacity-70 truncate">{u.email}</span>
                   </button>
                 ))}
                 <p className="text-center text-xs text-gray-400 mt-2">Password: <span className="font-mono">password123</span></p>

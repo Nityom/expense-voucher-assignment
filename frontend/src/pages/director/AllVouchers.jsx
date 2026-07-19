@@ -39,22 +39,22 @@ export default function DirectorAllVouchers() {
       <h1 className="text-2xl font-bold text-gray-900 mb-6">All Vouchers</h1>
 
       <div className="card mb-4">
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
             type="text"
             placeholder="Search voucher #, employee, title..."
             value={filters.search}
             onChange={(e) => set('search', e.target.value)}
-            className="form-input max-w-xs"
+            className="form-input"
           />
-          <select value={filters.status} onChange={(e) => set('status', e.target.value)} className="form-input max-w-[180px]">
+          <select value={filters.status} onChange={(e) => set('status', e.target.value)} className="form-input">
             <option value="">All Statuses</option>
             <option value="draft">Draft</option>
             <option value="submitted">Pending Approval</option>
             <option value="approved">Approved</option>
             <option value="rejected">Rejected</option>
           </select>
-          <select value={filters.category} onChange={(e) => set('category', e.target.value)} className="form-input max-w-[180px]">
+          <select value={filters.category} onChange={(e) => set('category', e.target.value)} className="form-input">
             <option value="">All Categories</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -64,7 +64,7 @@ export default function DirectorAllVouchers() {
               const [sortBy, sortOrder] = e.target.value.split('-')
               setFilters((f) => ({ ...f, sortBy, sortOrder }))
             }}
-            className="form-input max-w-[200px]"
+            className="form-input"
           >
             <option value="createdAt-DESC">Newest First</option>
             <option value="createdAt-ASC">Oldest First</option>
@@ -78,7 +78,29 @@ export default function DirectorAllVouchers() {
         <LoadingSpinner />
       ) : (
         <div className="card p-0 overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile card list */}
+          <div className="sm:hidden divide-y divide-gray-100">
+            {vouchers.map((v) => (
+              <div key={v.id} className="p-4 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <Link to={`/director/vouchers/${v.id}`} className="text-sm font-semibold text-blue-600 truncate">{v.voucherNumber}</Link>
+                  <StatusBadge status={v.status} />
+                </div>
+                <p className="text-sm text-gray-900 truncate">{v.expenseTitle}</p>
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>{v.employeeName}</span>
+                  <span className="font-semibold text-gray-700">₹{parseFloat(v.amount).toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">{new Date(v.expenseDate).toLocaleDateString()}</span>
+                  <Link to={`/director/vouchers/${v.id}`} className="text-xs font-medium text-blue-600">View →</Link>
+                </div>
+              </div>
+            ))}
+            {vouchers.length === 0 && <p className="py-12 text-center text-gray-500 text-sm">No vouchers found</p>}
+          </div>
+          {/* Desktop table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>

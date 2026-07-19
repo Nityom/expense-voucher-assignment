@@ -43,24 +43,24 @@ export default function MyVouchers() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="text-2xl font-bold text-gray-900">My Vouchers</h1>
-        <Link to="/employee/vouchers/create" className="btn-primary">+ New Voucher</Link>
+        <Link to="/employee/vouchers/create" className="btn-primary shrink-0">+ New Voucher</Link>
       </div>
 
       <div className="card mb-4">
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             placeholder="Search by title, voucher #..."
             value={filters.search}
             onChange={(e) => set('search', e.target.value)}
-            className="form-input max-w-xs"
+            className="form-input"
           />
           <select
             value={filters.status}
             onChange={(e) => set('status', e.target.value)}
-            className="form-input max-w-[180px]"
+            className="form-input sm:max-w-[180px]"
           >
             <option value="">All Statuses</option>
             <option value="draft">Draft</option>
@@ -82,7 +82,36 @@ export default function MyVouchers() {
         </div>
       ) : (
         <div className="card p-0 overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile card list */}
+          <div className="sm:hidden divide-y divide-gray-100">
+            {vouchers.map((v) => (
+              <div key={v.id} className="p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <Link to={`/employee/vouchers/${v.id}`} className="text-sm font-semibold text-blue-600 truncate">{v.voucherNumber}</Link>
+                  <StatusBadge status={v.status} />
+                </div>
+                <p className="text-sm font-medium text-gray-900 truncate">{v.expenseTitle}</p>
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>{v.expenseCategory}</span>
+                  <span className="font-semibold text-gray-700">₹{parseFloat(v.amount).toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">{new Date(v.expenseDate).toLocaleDateString()}</span>
+                  <div className="flex gap-3 text-xs">
+                    <Link to={`/employee/vouchers/${v.id}`} className="text-blue-600 font-medium">View</Link>
+                    {v.status === 'draft' && (
+                      <>
+                        <Link to={`/employee/vouchers/${v.id}/edit`} className="text-gray-600 font-medium">Edit</Link>
+                        <button onClick={() => handleDelete(v.id)} className="text-red-500 font-medium">Delete</button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Desktop table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>

@@ -126,7 +126,7 @@ export default function EmployeeVoucherDetail() {
 
           <div className="card">
             <h2 className="text-base font-semibold mb-4">Employee Information</h2>
-            <dl className="grid grid-cols-2 gap-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div><dt className="text-xs text-gray-500 uppercase">Name</dt><dd className="font-medium mt-0.5">{voucher.employeeName}</dd></div>
               {voucher.employeeUserIdRef && <div><dt className="text-xs text-gray-500 uppercase">Employee ID</dt><dd className="font-medium mt-0.5">{voucher.employeeUserIdRef}</dd></div>}
             </dl>

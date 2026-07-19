@@ -107,12 +107,12 @@ export default function EmployeeDashboard() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="page-title">Good to see you, {user?.name?.split(' ')[0]}!</h1>
           <p className="text-sm text-gray-500 mt-0.5">Here's a summary of your expense vouchers.</p>
         </div>
-        <Link to="/employee/vouchers/create" className="btn-primary">
+        <Link to="/employee/vouchers/create" className="btn-primary shrink-0">
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
           </svg>

@@ -67,12 +67,12 @@ export default function DirectorDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="page-title">Director Dashboard</h1>
           <p className="text-sm text-gray-500 mt-0.5">Review and manage expense approvals.</p>
         </div>
-        <Link to="/director/pending" className="btn-primary">
+        <Link to="/director/pending" className="btn-primary shrink-0">
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           Pending ({stats?.pendingApproval ?? 0})
         </Link>
@@ -87,8 +87,8 @@ export default function DirectorDashboard() {
         {stats?.recentActivity?.length > 0 ? (
           <div className="space-y-2">
             {stats.recentActivity.map((v) => (
-              <div key={v.id} className="flex items-center justify-between p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
-                <div className="min-w-0 mr-4">
+              <div className="flex flex-wrap items-start justify-between gap-2 p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-gray-900 truncate">{v.voucherNumber} — {v.expenseTitle}</p>
                   <p className="text-xs text-gray-500 mt-0.5">
                     {v.employee?.name} · ₹{parseFloat(v.amount).toLocaleString('en-IN')} · {new Date(v.updatedAt).toLocaleDateString()}

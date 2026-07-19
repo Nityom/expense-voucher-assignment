@@ -90,7 +90,29 @@ export default function AccountsAllVouchers() {
         <LoadingSpinner />
       ) : (
         <div className="card p-0 overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile card list */}
+          <div className="sm:hidden divide-y divide-gray-100">
+            {vouchers.map((v) => (
+              <div key={v.id} className="p-4 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <Link to={`/accounts/vouchers/${v.id}`} className="text-sm font-semibold text-blue-600 truncate">{v.voucherNumber}</Link>
+                  <StatusBadge status={v.status} />
+                </div>
+                <p className="text-sm text-gray-900 truncate">{v.expenseTitle}</p>
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>{v.employeeName} · {v.department}</span>
+                  <span className="font-semibold text-gray-700">₹{parseFloat(v.amount).toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">{new Date(v.expenseDate).toLocaleDateString()}</span>
+                  <Link to={`/accounts/vouchers/${v.id}`} className="text-xs font-medium text-blue-600">View →</Link>
+                </div>
+              </div>
+            ))}
+            {vouchers.length === 0 && <p className="py-12 text-center text-gray-500 text-sm">No vouchers found</p>}
+          </div>
+          {/* Desktop table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
